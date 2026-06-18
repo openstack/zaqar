@@ -20,6 +20,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=TOPICS % 'get_all',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='List all topics.',
         operations=[
             {
@@ -31,6 +32,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=TOPICS % 'create',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Create a topic.',
         operations=[
             {
@@ -42,6 +44,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=TOPICS % 'get',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Get details about a specific topic.',
         operations=[
             {
@@ -53,6 +56,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=TOPICS % 'delete',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Delete a topic.',
         operations=[
             {
@@ -64,6 +68,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=TOPICS % 'update',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Update a topic.',
         operations=[
             {
@@ -75,6 +80,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=TOPICS % 'stats',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Get statistics about a specific topic.',
         operations=[
             {
@@ -86,6 +92,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=TOPICS % 'purge',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Purge resources from a particular topic.',
         operations=[
             {

@@ -21,6 +21,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=POOLS % 'get_all',
         check_str=base.ROLE_ADMIN,
+        scope_types=['project'],
         description='Lists pools.',
         operations=[
             {
@@ -32,6 +33,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=POOLS % 'create',
         check_str=base.ROLE_ADMIN,
+        scope_types=['project'],
         description='Creates a pool.',
         operations=[
             {
@@ -43,6 +45,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=POOLS % 'get',
         check_str=base.ROLE_ADMIN,
+        scope_types=['project'],
         description='Shows details for a pool.',
         operations=[
             {
@@ -54,6 +57,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=POOLS % 'delete',
         check_str=base.ROLE_ADMIN,
+        scope_types=['project'],
         description='Delete pool.',
         operations=[
             {
@@ -65,6 +69,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=POOLS % 'update',
         check_str=base.ROLE_ADMIN,
+        scope_types=['project'],
         description='Update pool.',
         operations=[
             {

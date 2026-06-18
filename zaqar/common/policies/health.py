@@ -22,6 +22,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=PING % 'get',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Simple health check for end user(ping).',
         operations=[
             {
@@ -33,6 +34,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=HEALTH % 'get',
         check_str=base.ROLE_ADMIN,
+        scope_types=['project'],
         description='Detailed health check for cloud operator/admin.',
         operations=[
             {
