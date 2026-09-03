@@ -65,7 +65,7 @@ class BaseWalkMigrationTestCase:
 
         For migrate_repo we should set under version control our database.
         For alembic we should configure database settings. For this goal we
-        should use oslo_config and openstack.commom.db.sqlalchemy.session with
+        should use oslo_config and openstack.common.db.sqlalchemy.session with
         database functionality (reset default settings and session cleanup).
         """
 
