@@ -3,7 +3,7 @@ Project hosting with Launchpad
 ==============================
 
 `Launchpad`_ hosts the Zaqar project. The Zaqar project homepage on Launchpad is
-http://launchpad.net/zaqar.
+https://launchpad.net/zaqar.
 
 Launchpad credentials
 ---------------------
@@ -14,7 +14,9 @@ OpenStack-related sites. These sites include:
 
  * `Wiki`_
  * Gerrit (see :doc:`gerrit`)
- * Jenkins (see :doc:`jenkins`)
+
+The public Zuul dashboard does not require a Launchpad account. See
+:doc:`zuul` for information on continuous integration.
 
 Mailing list
 ------------

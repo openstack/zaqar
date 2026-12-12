@@ -263,7 +263,7 @@ Install and configure ``memcached``, ``uWSGI`` and Messaging on the web server
    .. code-block:: console
 
       # dnf install python3-pip
-      # git clone https://git.openstack.org/openstack/zaqar.git
+      # git clone https://opendev.org/openstack/zaqar.git
       # cd zaqar
       # pip install . -r ./requirements.txt --upgrade --log /tmp/zaqar-pip.log
       # pip install --upgrade pymongo gevent uwsgi

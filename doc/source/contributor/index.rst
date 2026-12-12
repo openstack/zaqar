@@ -12,7 +12,7 @@ Contribution Guide
    first_review
    launchpad
    gerrit
-   jenkins
+   zuul
    reviewer_guide
    running_tests
    test_suite

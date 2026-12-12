@@ -284,7 +284,7 @@ To do this, you first need to add the following setting to your ``local.conf``:
 
 .. code-block:: bash
 
-  enable_plugin zaqar https://git.openstack.org/openstack/zaqar
+  enable_plugin zaqar https://opendev.org/openstack/zaqar
 
 Then run the ``stack.sh`` script as usual.
 
