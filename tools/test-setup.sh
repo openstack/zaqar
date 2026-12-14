@@ -46,6 +46,18 @@ if [[ $ubuntu_version == '24.04' ]]; then
     sudo apt install -y mongodb-org
     sudo systemctl restart mongod
     sudo systemctl status mongod
+elif [[ $ubuntu_version == '26.04' ]]; then
+    if [[ ! -d /etc/apt/sources.list.d ]]; then
+        sudo mkdir /etc/apt/sources.list.d
+    fi
+    curl -fsSL https://pgp.mongodb.com/server-9.asc | \
+        sudo gpg -o /usr/share/keyrings/mongodb-server-9.gpg \
+        --dearmor
+    echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.gpg ] https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-9.0.list
+    sudo apt update
+    sudo apt install -y mongodb-org
+    sudo systemctl restart mongod
+    sudo systemctl status mongod
 elif [[ $ubuntu_version == '12' ]]; then
     curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | \
         sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg \

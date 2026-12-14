@@ -160,7 +160,19 @@ function configure_mongodb {
     if is_ubuntu; then
         # NOTE: To fix the mongodb's issue in Ubuntu
         ubuntu_version=$(source /etc/os-release ; echo $VERSION_ID)
-        if [[ $ubuntu_version == '24.04' ]]; then
+        if [[ $ubuntu_version == '26.04' ]]; then
+            if [[ ! -d /etc/apt/sources.list.d ]]; then
+                sudo mkdir -p /etc/apt/sources.list.d
+            fi
+            curl -fsSL https://pgp.mongodb.com/server-9.0.asc | \
+                sudo gpg -o /usr/share/keyrings/mongodb-server-9.0.gpg \
+                --dearmor
+            echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.0.gpg ] https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-9.0.list
+            sudo apt update
+            install_package mongodb-org
+            restart_service mongod
+            sudo systemctl status mongod
+        elif [[ $ubuntu_version == '24.04' ]]; then
             if [[ ! -d /etc/apt/sources.list.d ]]; then
                 sudo mkdir -p /etc/apt/sources.list.d
             fi
