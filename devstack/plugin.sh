@@ -67,8 +67,6 @@ function cleanup_zaqar_mongodb {
 
 # configure_zaqar() - Set config files, create data dirs, etc
 function configure_zaqar {
-    setup_develop $ZAQAR_DIR
-
     [ ! -d $ZAQAR_CONF_DIR ] && sudo mkdir -m 755 -p $ZAQAR_CONF_DIR
     sudo chown $USER $ZAQAR_CONF_DIR
 
@@ -289,6 +287,7 @@ function create_zaqar_accounts {
 if is_service_enabled zaqar-websocket || is_service_enabled zaqar-wsgi; then
     if [[ "$1" == "stack" && "$2" == "install" ]]; then
         echo_summary "Installing Zaqar"
+        install_zaqar
         install_zaqarclient
 
         if is_service_enabled horizon; then
