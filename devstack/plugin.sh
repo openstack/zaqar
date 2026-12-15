@@ -218,7 +218,7 @@ function install_zaqar {
     elif [ "$ZAQAR_BACKEND" = 'redis' ] ; then
         extras="mysql,redis"
     elif [ "$ZAQAR_BACKEND" = 'swift' ] ; then
-        extras="mysql"
+        extras="mysql,swift"
     else
         die $LINENO "Unknown ZAQAR_BACKEND: $ZAQAR_BACKEND"
     fi
