@@ -129,6 +129,8 @@ function configure_zaqar {
         iniset $ZAQAR_CONF  drivers message_store swift
         iniset $ZAQAR_CONF 'drivers:message_store:swift' auth_url $KEYSTONE_AUTH_URI
         iniset $ZAQAR_CONF 'drivers:message_store:swift' uri swift://zaqar:$SERVICE_PASSWORD@/service
+    else
+        die $LINENO "Unknown ZAQAR_BACKEND: $ZAQAR_BACKEND"
     fi
 
     write_uwsgi_config "$ZAQAR_UWSGI_CONF" "$ZAQAR_UWSGI" "/messaging" "" "zaqar"
@@ -139,10 +141,8 @@ function configure_zaqar {
 function configure_redis {
     if is_ubuntu; then
         install_package redis-server
-        pip_install redis
     elif is_fedora; then
         install_package redis
-        pip_install redis
     else
         exit_distro_not_supported "redis installation"
     fi
@@ -150,8 +150,6 @@ function configure_redis {
 
 function configure_mongodb {
     local gpg_key_path
-
-    pip_install pymongo
 
     if is_ubuntu; then
         # NOTE: To fix the mongodb's issue in Ubuntu
@@ -214,7 +212,17 @@ function init_zaqar {
 
 # install_zaqar() - Collect source and prepare
 function install_zaqar {
-    setup_develop $ZAQAR_DIR
+    local extras
+    if [ "$ZAQAR_BACKEND" = 'mongodb' ] ; then
+        extras="mongodb"
+    elif [ "$ZAQAR_BACKEND" = 'redis' ] ; then
+        extras="mysql,redis"
+    elif [ "$ZAQAR_BACKEND" = 'swift' ] ; then
+        extras="mysql"
+    else
+        die $LINENO "Unknown ZAQAR_BACKEND: $ZAQAR_BACKEND"
+    fi
+    setup_develop $ZAQAR_DIR $extras
 }
 
 function install_zaqarui {
