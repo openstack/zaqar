@@ -149,20 +149,22 @@ function configure_redis {
 }
 
 function configure_mongodb {
-    # Set nssize to 2GB. This increases the number of namespaces supported
-    # per database.
+    local gpg_key_path
+
     pip_install pymongo
+
     if is_ubuntu; then
         # NOTE: To fix the mongodb's issue in Ubuntu
-        ubuntu_version=$(source /etc/os-release ; echo $VERSION_ID)
+        local ubuntu_version=$(source /etc/os-release ; echo $VERSION_ID)
         if [[ $ubuntu_version == '26.04' ]]; then
             if [[ ! -d /etc/apt/sources.list.d ]]; then
                 sudo mkdir -p /etc/apt/sources.list.d
             fi
+            gpg_key_path="/usr/share/keyrings/mongodb-server-9.gpg"
             curl -fsSL https://pgp.mongodb.com/server-9.asc | \
-                sudo gpg -o /usr/share/keyrings/mongodb-server-9.gpg \
-                --dearmor
-            echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.gpg ] https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-9.0.list
+                sudo gpg -o $gpg_key_path --dearmor
+            echo "deb [ signed-by=$gpg_key_path ] https://repo.mongodb.org/apt/ubuntu resolute/mongodb-org/9.0 multiverse" | \
+                sudo tee /etc/apt/sources.list.d/mongodb-org-9.0.list
             sudo apt update
             install_package mongodb-org
             restart_service mongod
@@ -171,10 +173,11 @@ function configure_mongodb {
             if [[ ! -d /etc/apt/sources.list.d ]]; then
                 sudo mkdir -p /etc/apt/sources.list.d
             fi
+            gpg_key_path="/usr/share/keyrings/mongodb-server-8.0.gpg"
             curl -fsSL https://pgp.mongodb.com/server-8.0.asc | \
-                sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg \
-                --dearmor
-            echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
+                sudo gpg -o $gpg_key_path --dearmor
+            echo "deb [ signed-by=$gpg_key_path ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" | \
+                sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
             sudo apt update
             install_package mongodb-org
             restart_service mongod
@@ -183,7 +186,7 @@ function configure_mongodb {
             exit_distro_not_supported "mongodb installation"
         fi
     elif is_fedora; then
-        fedora_version=$(source /etc/os-release ; echo $VERSION_ID)
+        local fedora_version=$(source /etc/os-release ; echo $VERSION_ID)
         if [[ $fedora_version == '9' ]]; then
             cat > /etc/yum.repos.d/mongodb-org-6.0.repo << __EOF__
 [mongodb-org-6.0]
