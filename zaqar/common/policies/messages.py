@@ -21,6 +21,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=MESSAGES % 'get_all',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='List all message in a message queue.',
         operations=[
             {
@@ -32,6 +33,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=MESSAGES % 'create',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Create a message in a message queue.',
         operations=[
             {
@@ -43,6 +45,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=MESSAGES % 'get',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Retrieve a specific message from a message queue.',
         operations=[
             {
@@ -54,6 +57,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=MESSAGES % 'delete',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Delete a specific message from a message queue.',
         operations=[
             {
@@ -65,6 +69,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=MESSAGES % 'delete_all',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Delete all messages from a message queue.',
         operations=[
             {

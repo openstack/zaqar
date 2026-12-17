@@ -20,6 +20,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=QUEUES % 'get_all',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='List all message queues.',
         operations=[
             {
@@ -31,6 +32,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=QUEUES % 'create',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Create a message queue.',
         operations=[
             {
@@ -42,6 +44,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=QUEUES % 'get',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Get details about a specific message queue.',
         operations=[
             {
@@ -53,6 +56,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=QUEUES % 'delete',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Delete a message queue.',
         operations=[
             {
@@ -64,6 +68,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=QUEUES % 'update',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Update a message queue.',
         operations=[
             {
@@ -75,6 +80,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=QUEUES % 'stats',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Get statistics about a specific message queue.',
         operations=[
             {
@@ -86,6 +92,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=QUEUES % 'share',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Create a pre-signed URL for a given message queue.',
         operations=[
             {
@@ -97,6 +104,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=QUEUES % 'purge',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Purge resources from a particular message queue.',
         operations=[
             {

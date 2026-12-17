@@ -21,6 +21,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=FLAVORS % 'get_all',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Lists flavors.',
         operations=[
             {
@@ -32,6 +33,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=FLAVORS % 'create',
         check_str=base.ROLE_ADMIN,
+        scope_types=['project'],
         description='Creates a new flavor.',
         operations=[
             {
@@ -43,6 +45,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=FLAVORS % 'get',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Shows details for a flavor.',
         operations=[
             {
@@ -54,6 +57,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=FLAVORS % 'delete',
         check_str=base.ROLE_ADMIN,
+        scope_types=['project'],
         description='Deletes the specified flavor.',
         operations=[
             {
@@ -65,6 +69,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=FLAVORS % 'update',
         check_str=base.ROLE_ADMIN,
+        scope_types=['project'],
         description='Update flavor.',
         operations=[
             {

@@ -21,6 +21,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=CLAIMS % 'create',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Claims a set of messages from the specified queue.',
         operations=[
             {
@@ -32,6 +33,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=CLAIMS % 'get',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Queries the specified claim for the specified queue.',
         operations=[
             {
@@ -43,6 +45,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=CLAIMS % 'delete',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Releases the specified claim for the specified queue.',
         operations=[
             {
@@ -54,6 +57,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=CLAIMS % 'update',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Updates the specified claim for the specified queue.',
         operations=[
             {

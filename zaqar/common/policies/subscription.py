@@ -21,6 +21,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=SUBSCRIPTIONS % 'get_all',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Lists a queue subscriptions.',
         operations=[
             {
@@ -32,6 +33,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=SUBSCRIPTIONS % 'create',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Creates a subscription.',
         operations=[
             {
@@ -43,6 +45,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=SUBSCRIPTIONS % 'get',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Shows details for a subscription.',
         operations=[
             {
@@ -55,6 +58,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=SUBSCRIPTIONS % 'delete',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Deletes the specified subscription.',
         operations=[
             {
@@ -67,6 +71,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=SUBSCRIPTIONS % 'update',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Updates a subscription.',
         operations=[
             {
@@ -79,6 +84,7 @@ rules = [
     policy.DocumentedRuleDefault(
         name=SUBSCRIPTIONS % 'confirm',
         check_str=base.UNPROTECTED,
+        scope_types=['project'],
         description='Confirms a subscription.',
         operations=[
             {
