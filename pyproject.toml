@@ -94,6 +94,9 @@ mongodb = [
 redis = [
     "redis>=3.4.0", # MIT
 ]
+swift = [
+    "python-swiftclient>=3.10.1", # Apache-2.0
+]
 mysql = [
     "PyMySQL>=0.8.0", # MIT License
 ]

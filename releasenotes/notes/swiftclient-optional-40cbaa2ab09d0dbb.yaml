@@ -1,0 +1,9 @@
+---
+upgrade:
+  - |
+    The ``python-swiftclient`` library is now optional. It should be explicitly
+    installed when swift messaging store is used, by:
+
+    .. code-block::
+
+      $ pip install zaqar[swift]
