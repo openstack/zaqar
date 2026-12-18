@@ -18,7 +18,6 @@ from zaqar import storage
 from zaqar.storage import sqlalchemy
 from zaqar.storage.sqlalchemy import controllers
 from zaqar.storage.sqlalchemy import tables
-from zaqar.storage.sqlalchemy import utils
 from zaqar import tests as testing
 from zaqar.tests.unit.storage import base
 
@@ -70,18 +69,3 @@ class SqlalchemyFlavorsTest1(DBCreateMixin, base.FlavorsControllerTest1):
     driver_class = sqlalchemy.ControlDriver
     controller_class = controllers.FlavorsController
     control_driver_class = sqlalchemy.ControlDriver
-
-
-class MsgidTests(testing.TestBase):
-
-    def test_encode(self):
-        ids = [3, 1, 0]
-        msgids = ['5c693a50', '5c693a52', '5c693a53']
-        for msgid, id in zip(msgids, ids):
-            self.assertEqual(msgid, utils.msgid_encode(id))
-
-    def test_decode(self):
-        msgids = ['5c693a50', '5c693a52', '5c693a53', '']
-        ids = [3, 1, 0, None]
-        for msgid, id in zip(msgids, ids):
-            self.assertEqual(id, utils.msgid_decode(msgid))

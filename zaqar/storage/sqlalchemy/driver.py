@@ -34,21 +34,10 @@ class ControlDriver(storage.ControlDriverBase):
         self.sqlalchemy_conf = self.conf[
             drivers_management_store_sqlalchemy.GROUP_NAME]
 
-    def _mysql_on_connect(self, conn, record):
-        # NOTE(flaper87): This is necessary in order
-        # to ensure that all date operations in mysql
-        # happen in UTC, `now()` for example.
-        conn.query('SET time_zone = "+0:00"')
-
     @decorators.lazy_property(write=False)
     def engine(self):
         uri = self.sqlalchemy_conf.uri
         engine = engines.create_engine(uri, sqlite_fk=True)
-
-        if (uri.startswith('mysql://') or
-                uri.startswith('mysql+pymysql://')):
-            sa.event.listen(engine, 'connect',
-                            self._mysql_on_connect)
 
         if (self.conf.profiler.enabled and
                 self.conf.profiler.trace_message_store):
