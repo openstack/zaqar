@@ -103,7 +103,7 @@ Clone the Zaqar repository with the following git command:
 
 .. code-block:: console
 
-  $ git clone https://git.openstack.org/openstack/zaqar.git
+  $ git clone https://opendev.org/openstack/zaqar.git
 
 For information on how to set up the Zaqar development environment
 see :doc:`development.environment`.
@@ -283,7 +283,7 @@ You can also see your reviews in :guilabel:`My Changes` in Gerrit. The first
 thing to watch for is a ``+1`` in the :guilabel:`Verified` column next to your
 patch in the server and/or client list of pending patches.
 
-If the "Jenkins" user gives you a ``-1``, you'll need to check the log it posts
+If the "Zuul" user gives you a ``-1``, you'll need to check the log it posts
 to find out what gate test failed, update your patch, and resubmit.
 
 You can set your patch as a :guilabel:`work in progress` if your patch is
