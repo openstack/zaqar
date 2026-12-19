@@ -102,7 +102,7 @@ class CORSMiddleware:
 
         LOG.debug('Installing CORS middleware.')
         set_defaults()
-        return CORSMiddleware(app, auth_app, conf)
+        return cls(app, auth_app, conf)
 
 
 def install_cors(app, auth_app, conf):
