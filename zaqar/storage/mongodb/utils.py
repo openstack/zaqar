@@ -21,18 +21,11 @@ import time
 
 from bson import errors as berrors
 from bson import objectid
-from bson import tz_util
 from oslo_log import log as logging
-from oslo_utils import timeutils
 from pymongo import errors
 
 from zaqar.storage import errors as storage_errors
 
-
-# BSON ObjectId gives TZ-aware datetime, so we generate a
-# TZ-aware UNIX epoch for convenience.
-EPOCH = datetime.datetime.fromtimestamp(
-    0, tz=datetime.UTC).replace(tzinfo=tz_util.utc)
 
 # NOTE(cpp-cabrera): the authoritative form of project/queue keys.
 PROJ_QUEUE_KEY = 'p_q'
@@ -124,7 +117,7 @@ def oid_ts(oid):
     :raises TypeError: if oid isn't an ObjectId
     """
     try:
-        return timeutils.delta_seconds(EPOCH, oid.generation_time)
+        return oid.generation_time.timestamp()
     except AttributeError:
         raise TypeError('Expected ObjectId and got %s' % type(oid))
 
