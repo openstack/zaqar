@@ -13,7 +13,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import binascii
-import collections
 import datetime
 import functools
 import random
@@ -33,26 +32,6 @@ PROJ_QUEUE_KEY = 'p_q'
 PROJ_TOPIC_KEY = 'p_t'
 
 LOG = logging.getLogger(__name__)
-
-
-def cached_gen(iterable):
-    """Converts the iterable into a caching generator.
-
-    Returns a proxy that yields each item of iterable, while at
-    the same time caching those items in a deque.
-
-    :param iterable: an iterable to wrap in a caching generator
-
-    :returns: (proxy(iterable), cached_items)
-    """
-    cached_items = collections.deque()
-
-    def generator(iterable):
-        for item in iterable:
-            cached_items.append(item)
-            yield item
-
-    return generator(iterable), cached_items
 
 
 def calculate_backoff(attempt, max_attempts, max_sleep, max_jitter=0):
