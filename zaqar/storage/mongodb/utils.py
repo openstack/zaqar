@@ -53,20 +53,10 @@ def calculate_backoff(attempt, max_attempts, max_sleep, max_jitter=0):
     :param max_jitter: maximum jitter value to add to the baseline sleep
         time. Actual value will be chosen randomly.
 
-    :raises ValueError: if the parameter is not invalid
     :returns: float representing the number of seconds to sleep, within
         the interval [0, max_sleep), determined linearly according to
         the ratio attempt / max_attempts, with optional jitter.
     """
-
-    if max_sleep < 0:
-        raise ValueError('max_sleep must be >= 0')
-
-    if max_jitter < 0:
-        raise ValueError('max_jitter must be >= 0')
-
-    if not (0 <= attempt < max_attempts):
-        raise ValueError('attempt value is out of range')
 
     ratio = attempt / max_attempts
     backoff_sec = ratio * max_sleep

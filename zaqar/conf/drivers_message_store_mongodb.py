@@ -75,14 +75,14 @@ max_attempts = cfg.IntOpt(
 
 
 max_retry_sleep = cfg.FloatOpt(
-    'max_retry_sleep', default=0.1,
+    'max_retry_sleep', min=0, default=0.1,
     help=('Maximum sleep interval between retries '
           '(actual sleep time increases linearly '
           'according to number of attempts performed).'))
 
 
 max_retry_jitter = cfg.FloatOpt(
-    'max_retry_jitter', default=0.005,
+    'max_retry_jitter', min=0, default=0.005,
     help=('Maximum jitter interval, to be added to the '
           'sleep interval, in order to decrease probability '
           'that parallel requests will retry at the '
@@ -90,13 +90,13 @@ max_retry_jitter = cfg.FloatOpt(
 
 
 max_reconnect_attempts = cfg.IntOpt(
-    'max_reconnect_attempts', default=10,
+    'max_reconnect_attempts', min=0, default=10,
     help=('Maximum number of times to retry an operation that '
           'failed due to a primary node failover.'))
 
 
 reconnect_sleep = cfg.FloatOpt(
-    'reconnect_sleep', default=0.020,
+    'reconnect_sleep', min=0, default=0.020,
     help=('Base sleep interval between attempts to reconnect '
           'after a primary node failover. '
           'The actual sleep time increases exponentially (power '
