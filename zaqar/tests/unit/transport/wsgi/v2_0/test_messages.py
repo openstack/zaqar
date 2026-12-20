@@ -21,7 +21,6 @@ import falcon
 from oslo_serialization import jsonutils
 from oslo_utils import timeutils
 from oslo_utils import uuidutils
-from testtools import matchers
 
 from zaqar import tests as testing
 from zaqar.tests.unit.transport.wsgi import base
@@ -154,9 +153,7 @@ class TestMessagesMongoDB(base.V2Base):
                 self.assertEqual(msg_id, message['id'])
 
                 # no negative age
-                # NOTE(cpp-cabrera): testtools lacks GreaterThanEqual on py26
-                self.assertThat(message['age'],
-                                matchers.GreaterThan(-1))
+                self.assertGreaterEqual(message['age'], 0)
 
         # Test bulk GET
         query_string = 'ids=' + ','.join(msg_ids)
@@ -565,8 +562,8 @@ class TestMessagesMongoDB(base.V2Base):
         # in tests.storage.base and so are not repeated here.
         expected_pattern = self.queue_path + '/messages/[^/]+$'
         for message_stat_name in ('oldest', 'newest'):
-            self.assertThat(message_stats[message_stat_name]['href'],
-                            matchers.MatchesRegex(expected_pattern))
+            self.assertRegex(message_stats[message_stat_name]['href'],
+                             expected_pattern)
 
         # NOTE(kgriffs): Try to get messages for a missing queue
         body = self.simulate_get(self.url_prefix +

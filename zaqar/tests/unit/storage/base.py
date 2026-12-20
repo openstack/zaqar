@@ -28,7 +28,6 @@ import ddt
 from oslo_serialization import jsonutils
 from oslo_utils import timeutils
 import testtools
-from testtools import matchers
 
 from zaqar.common import cache as oslo_cache
 from zaqar import storage
@@ -354,7 +353,7 @@ class MessageControllerTest(ControllerBaseTest):
         self.assertNotEqual(oldest, newest)
 
         age = oldest['age']
-        self.assertThat(age, matchers.GreaterThan(0))
+        self.assertGreater(age, 0)
 
         # NOTE(kgriffs): Ensure is different enough
         # for the next comparison to work.
@@ -363,13 +362,11 @@ class MessageControllerTest(ControllerBaseTest):
         for message_stat in (oldest, newest):
             created_iso = message_stat['created']
             created = timeutils.parse_isotime(created_iso)
-            self.assertThat(timeutils.normalize_time(created),
-                            matchers.LessThan(soon))
+            self.assertLess(timeutils.normalize_time(created), soon)
 
             self.assertIn('id', message_stat)
 
-        self.assertThat(oldest['created'],
-                        matchers.LessThan(newest['created']))
+        self.assertLess(oldest['created'], newest['created'])
 
     def test_queue_count_on_claim_delete(self):
         self.addCleanup(self.queue_controller.delete, 'test-queue',
