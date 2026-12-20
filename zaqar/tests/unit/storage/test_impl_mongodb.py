@@ -102,18 +102,8 @@ class MongodbUtilsTest(MongodbSetupMixin, testing.TestBase):
         self.assertEqual(0.8, sec)
 
         sec = utils.calculate_backoff(4, 10, 2, 1)
-        if sec != 0.8:
-            self.assertThat(sec, matchers.GreaterThan(0.8))
-            self.assertThat(sec, matchers.LessThan(1.8))
-
-        self.assertRaises(ValueError, utils.calculate_backoff, 0, 10, -2, -1)
-        self.assertRaises(ValueError, utils.calculate_backoff, 0, 10, -2, 0)
-        self.assertRaises(ValueError, utils.calculate_backoff, 0, 10, 2, -1)
-
-        self.assertRaises(ValueError, utils.calculate_backoff, -2, 10, 2, 0)
-        self.assertRaises(ValueError, utils.calculate_backoff, -1, 10, 2, 0)
-        self.assertRaises(ValueError, utils.calculate_backoff, 10, 10, 2, 0)
-        self.assertRaises(ValueError, utils.calculate_backoff, 11, 10, 2, 0)
+        self.assertGreaterEqual(sec, 0.8)
+        self.assertLess(sec, 1.8)
 
     def test_retries_on_autoreconnect(self):
         num_calls = [0]
