@@ -28,3 +28,4 @@ requires_mongodb = helpers.requires_mongodb
 requires_redis = helpers.requires_redis
 requires_swift = helpers.requires_swift
 TestBase = base.TestBase
+get_config_dir = base.get_config_dir

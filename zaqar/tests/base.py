@@ -28,6 +28,13 @@ from zaqar.conf import signed_url
 from zaqar.tests import helpers
 
 
+def get_config_dir():
+    return os.environ.get(
+        'ZAQAR_TESTS_CONFIGS_DIR',
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), 'etc')
+    )
+
+
 class TestBase(base.BaseTestCase):
     """Child class of oslotest.base.BaseTestCase for testing Zaqar.
 
@@ -75,7 +82,7 @@ class TestBase(base.BaseTestCase):
         if os.path.exists(filename):
             return filename
 
-        return os.path.join(os.environ["ZAQAR_TESTS_CONFIGS_DIR"], filename)
+        return os.path.join(get_config_dir(), filename)
 
     @classmethod
     def load_conf(cls, filename):
