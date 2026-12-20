@@ -21,7 +21,6 @@ import falcon
 from oslo_serialization import jsonutils
 from oslo_utils import timeutils
 from oslo_utils import uuidutils
-from testtools import matchers
 
 from zaqar import tests as testing
 from zaqar.tests.unit.transport.wsgi import base
@@ -194,7 +193,7 @@ class TestClaimsMongoDB(base.V2Base):
         self.assertEqual(falcon.HTTP_200, self.srmock.status)
         self.assertEqual(100, claim['ttl'])
         # NOTE(cpp-cabrera): verify that claim age is non-negative
-        self.assertThat(claim['age'], matchers.GreaterThan(-1))
+        self.assertGreaterEqual(claim['age'], 0)
 
         # Try to delete the message without submitting a claim_id
         self.simulate_delete(message_href, headers=self.headers)

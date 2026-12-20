@@ -20,7 +20,6 @@ import ddt
 from oslo_serialization import jsonutils
 from oslo_utils import timeutils
 from oslo_utils import uuidutils
-from testtools import matchers
 
 from zaqar.common import consts
 from zaqar.tests.unit.transport.websocket import base
@@ -124,10 +123,7 @@ class MessagesBaseTest(base.V2Base):
                 self.assertEqual(msg_id, message['id'])
 
                 # no negative age
-                # NOTE(cpp-cabrera): testtools lacks
-                # GreaterThanEqual on py26
-                self.assertThat(message['age'],
-                                matchers.GreaterThan(-1))
+                self.assertGreaterEqual(message['age'], -1)
 
         # Test bulk GET
         action = consts.MESSAGE_GET_MANY
