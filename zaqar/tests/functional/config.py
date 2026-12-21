@@ -18,6 +18,8 @@ import os
 from oslo_config import cfg
 from oslo_log import log
 
+from zaqar import tests
+
 
 _DEFAULT = (
     cfg.BoolOpt("run_tests", default=True),
@@ -44,7 +46,6 @@ def load_config():
 
     log.register_options(conf)
 
-    conf_path = os.path.join(os.environ["ZAQAR_TESTS_CONFIGS_DIR"],
-                             "functional-tests.conf")
+    conf_path = os.path.join(tests.get_config_dir(), "functional-tests.conf")
     conf(args=[], default_config_files=[conf_path])
     return conf
