@@ -40,6 +40,7 @@ class Driver(base.DriverBase):
         self._conf.register_opts(drivers_transport_websocket.ALL_OPTS,
                                  group=drivers_transport_websocket.GROUP_NAME)
         self._ws_conf = self._conf[drivers_transport_websocket.GROUP_NAME]
+        self._loop = None
 
         if self._conf.auth_strategy:
             auth_strategy = auth.strategy(self._conf.auth_strategy)
@@ -47,6 +48,15 @@ class Driver(base.DriverBase):
                 app, self._conf)
         else:
             self._auth_strategy = None
+
+    def _set_event_loop(self):
+        if self._loop is None:
+            self._loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(self._loop)
+
+    def _close_event_loop(self):
+        if self._loop is not None:
+            self._loop.close()
 
     @decorators.lazy_property(write=False)
     def factory(self):
@@ -57,7 +67,7 @@ class Driver(base.DriverBase):
             handler=self._api,
             external_port=self._ws_conf.external_port,
             auth_strategy=self._auth_strategy,
-            loop=asyncio.get_event_loop(),
+            loop=self._loop,
             secret_key=self._conf.signed_url.secret_key)
 
     @decorators.lazy_property(write=False)
@@ -75,12 +85,12 @@ class Driver(base.DriverBase):
         LOG.info(msgtmpl,
                  {'bind': self._ws_conf.bind, 'port': self._ws_conf.port})
 
-        loop = asyncio.get_event_loop()
-        coro_notification = loop.create_server(
+        self._set_event_loop()
+        coro_notification = self._loop.create_server(
             self.notification_factory,
             self._ws_conf.notification_bind,
             self._ws_conf.notification_port)
-        coro = loop.create_server(
+        coro = self._loop.create_server(
             self.factory,
             self._ws_conf.bind,
             self._ws_conf.port)
@@ -99,11 +109,11 @@ class Driver(base.DriverBase):
         task = asyncio.Task(coro_notification)
         task.add_done_callback(got_server)
 
-        loop.run_until_complete(asyncio.gather(coro, task))
+        self._loop.run_until_complete(asyncio.gather(coro, task))
 
         try:
-            loop.run_forever()
+            self._loop.run_forever()
         except KeyboardInterrupt:
             pass
         finally:
-            loop.close()
+            self._close_event_loop()
