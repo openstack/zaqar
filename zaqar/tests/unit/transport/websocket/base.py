@@ -12,8 +12,6 @@
 # License for the specific language governing permissions and limitations under
 # the License.
 
-import asyncio
-
 from oslo_serialization import jsonutils
 
 from zaqar import bootstrap
@@ -31,8 +29,6 @@ class TestBase(testing.TestBase):
         super().setUp()
         if not self.config_file:
             self.skipTest("No config specified")
-        self.loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(self.loop)
 
         self.conf.register_opts(default.ALL_OPTS)
         self.conf.register_opts(transport.ALL_OPTS,
@@ -50,13 +46,14 @@ class TestBase(testing.TestBase):
         self.addCleanup(self.boot.control.close)
 
         self.transport = self.boot.transport
+        self.transport._set_event_loop()
         self.api = self.boot.api
 
     def tearDown(self):
         if self.conf.pooling:
             self.boot.control.pools_controller.drop_all()
             self.boot.control.catalogue_controller.drop_all()
-        self.loop.close()
+        self.transport._close_event_loop()
         super().tearDown()
 
 
