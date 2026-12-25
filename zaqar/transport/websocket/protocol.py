@@ -253,9 +253,7 @@ class NotificationProtocol(asyncio.Protocol):
             headers, self._data = self._data.split(b'\r\n\r\n', 1)
             headers = email.message_from_binary_file(io.BytesIO(headers))
 
-            # try both cases of content-length for backwards compatibility
-            length = headers.get(b'content-length',
-                                 headers.get('Content-Length'))
+            length = headers.get('Content-Length')
             if not length:
                 LOG.debug('Content-Length not provided in the data message')
                 self.write_status(b'400 Bad Request')
