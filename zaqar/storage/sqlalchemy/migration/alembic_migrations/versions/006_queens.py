@@ -37,5 +37,10 @@ def upgrade():
     op.add_column('Pools', sa.Column('flavor', sa.String(64), nullable=True))
 
     # NOTE(gengchc2): Change pool_group to default null in Flavors table
-    op.execute('alter table Flavors change column pool_group '
-               'pool_group varchar(64) default null')
+    op.alter_column(
+        'Flavors', 'pool_group',
+        existing_type=sa.String(length=64),
+        type_=sa.String(length=64),
+        nullable=True,
+        server_default=None,
+    )
