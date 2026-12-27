@@ -17,6 +17,7 @@ import asyncio
 import datetime
 import email
 import io
+import re
 import sys
 
 from autobahn.asyncio import websocket
@@ -242,10 +243,17 @@ class NotificationProtocol(asyncio.Protocol):
         self._data.extend(data)
         if self._state == 'INIT' and b'\r\n' in self._data:
             first_line, self._data = self._data.split(b'\r\n', 1)
+
+            if not re.match(r'^([A-Z]+)\s+(\S+)\s+HTTP\/(\d\.\d)$',
+                            first_line.decode('utf-8', errors='ignore')):
+                self.write_status(b'400 Bad Request')
+                return
+
             verb, uri, version = first_line.split()
             if verb != b'POST':
                 self.write_status(b'405 Not Allowed')
                 return
+
             self._state = 'HEADERS'
             self._subscriber_id = uri[1:].decode('utf-8')
 
